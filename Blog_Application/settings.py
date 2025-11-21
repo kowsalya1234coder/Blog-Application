@@ -53,14 +53,14 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'Blog_Application.urls'
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [],  # using app directories
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -68,6 +68,8 @@ TEMPLATES = [
         },
     },
 ]
+
+
 
 WSGI_APPLICATION = 'Blog_Application.wsgi.application'
 
@@ -127,3 +129,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# after INSTALLED_APPS / TEMPLATES
+LOGIN_URL = 'login'            # name of login view
+LOGIN_REDIRECT_URL = 'home'    # where to go after successful login
+LOGOUT_REDIRECT_URL = 'home'   # optional: where to go after logout
